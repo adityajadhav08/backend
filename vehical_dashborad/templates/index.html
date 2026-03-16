@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Based Traffic Monitoring Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background: linear-gradient(90deg, #007bff, #00b4d8);
+      color: white;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 35px;
+      animation: fadeInDown 1s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    h3 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    canvas {
+      width: 100%;
+      height: 320px;
+    }
+
+    #updateTime {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    #liveDot {
+      height: 12px;
+      width: 12px;
+      background: limegreen;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 10px limegreen;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚦 AI-Based Traffic Monitoring Dashboard</h1>
+    <p>Live Vehicle Data | Smart City Visualization</p>
+  </header>
+
+  <div class="dashboard">
+    <div class="card">
+      <h3>1️⃣ Vehicle Count vs Lane</h3>
+      <canvas id="vehicleCountChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>2️⃣ Vehicle Density vs Lane</h3>
+      <canvas id="vehicleDensityChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>3️⃣ Vehicle Count vs Vehicle Type</h3>
+      <canvas id="vehicleTypeChart"></canvas>
+    </div>
+
+    <div class="card">
+       <h3>4️⃣ AI Green Time Allocation 🚦</h3>
+       <div id="greenTime" style="font-size:16px; color:#333;"></div>
+
+    </div>
+  </div>
+
+  <p id="updateTime">
+    <span id="liveDot"></span> Live Data Updating... | Last updated: 
+    <span id="lastUpdate">Loading...</span>
+  </p>
+
+  <script>
+    // --- Chart Initialization ---
+    const ctx1 = document.getElementById('vehicleCountChart').getContext('2d');
+    const ctx2 = document.getElementById('vehicleDensityChart').getContext('2d');
+    const ctx3 = document.getElementById('vehicleTypeChart').getContext('2d');
+
+    // Gradients for charts
+    const gradient1 = ctx1.createLinearGradient(0, 0, 0, 400);
+    gradient1.addColorStop(0, "rgba(54, 162, 235, 0.8)");
+    gradient1.addColorStop(1, "rgba(54, 162, 235, 0.2)");
+
+    const gradient2 = ctx2.createLinearGradient(0, 0, 0, 400);
+    gradient2.addColorStop(0, "rgba(255, 99, 132, 0.8)");
+    gradient2.addColorStop(1, "rgba(255, 99, 132, 0.2)");
+
+    const vehicleCountChart = new Chart(ctx1, {
+      type: 'bar',
+      data: { labels: [], datasets: [{ label: 'Vehicle Count', data: [], backgroundColor: gradient1, borderRadius: 8 }] },
+      options: { responsive: true, animation: { duration: 800 } }
+    });
+
+    const vehicleDensityChart = new Chart(ctx2, {
+      type: 'bar',
+      data: { labels: [], datasets: [{ label: 'Vehicle Density', data: [], backgroundColor: gradient2, borderRadius: 8 }] },
+      options: { responsive: true, animation: { duration: 800 } }
+    });
+
+    const vehicleTypeChart = new Chart(ctx3, {
+    
+
+      type: 'pie',
+      data: { labels: [], datasets: [{ label: 'Vehicle Count by Type', data: [], backgroundColor: ['#007bff', '#ffc107', '#28a745', '#ff5733'] }] },
+      options: { responsive: true, animation: { duration: 800 } }
+    });
+
+    
+
+    // --- Fetch and Update Data ---
+    async function fetchData() {
+      try {
+        const response = await fetch("http://127.0.0.1:5000/view");
+        const data = await response.json();
+
+        const lanes = ["lane_1", "lane_2", "lane_3", "lane_4"];
+        const vehicleCounts = [];
+        const vehicleDensities = [];
+
+        let vehicleTypeTotals = { bus: 0, car: 0, truck: 0, motorcycle: 0 };
+
+        lanes.forEach(lane => {
+          const laneData = data.filter(d => d.lane === lane);
+          const lastData = laneData[laneData.length - 1];
+          if (lastData) {
+            vehicleCounts.push(lastData.total_vehicles);
+            vehicleDensities.push(lastData.vehicle_density);
+
+            const breakdown = lastData.vehicle_breakdown;
+            vehicleTypeTotals.bus += breakdown.bus || 0;
+            vehicleTypeTotals.car += breakdown.car || 0;
+            vehicleTypeTotals.truck += breakdown.truck || 0;
+            vehicleTypeTotals.motorcycle += breakdown.motorcycle || 0;
+          } else {
+            vehicleCounts.push(0);
+            vehicleDensities.push(0);
+          }
+        });
+
+        // Update Graph 1 — Vehicle Count vs Lane
+        vehicleCountChart.data.labels = lanes;
+        vehicleCountChart.data.datasets[0].data = vehicleCounts;
+        vehicleCountChart.update();
+
+        // Update Graph 2 — Vehicle Density vs Lane
+        vehicleDensityChart.data.labels = lanes;
+        vehicleDensityChart.data.datasets[0].data = vehicleDensities;
+        vehicleDensityChart.update();
+
+        // Update Graph 3 — Vehicle Count vs Vehicle Type
+        vehicleTypeChart.data.labels = Object.keys(vehicleTypeTotals);
+        vehicleTypeChart.data.datasets[0].data = Object.values(vehicleTypeTotals);
+        vehicleTypeChart.update();
+
+        // Update timestamp
+        document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString();
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    // --- Live Glow Animation ---
+    const liveDot = document.getElementById("liveDot");
+    setInterval(() => {
+      liveDot.style.opacity = liveDot.style.opacity === "0.3" ? "1" : "0.3";
+    }, 800);
+
+
+
+   // 🔥 Fetch AI Green Time
+   async function updateGreenTime() {
+     try {
+       const res = await fetch("http://127.0.0.1:5000/green");
+       const data = await res.json();
+
+       let html = "";
+       for (let lane in data) {
+         html += `<p><b>${lane}</b>: ${data[lane]} sec</p>`;
+       }
+
+       document.getElementById("greenTime").innerHTML = html;
+     } catch (error) {
+       console.error("Error fetching green time:", error);
+     }
+   }
+
+   // Call every 3 sec
+   setInterval(updateGreenTime, 3000);
+   updateGreenTime();
+
+
+
+    //Auto-refresh every 3 seconds
+    setInterval(fetchData, 3000);
+    fetchData();
+  </script>
+</body>
+</html>

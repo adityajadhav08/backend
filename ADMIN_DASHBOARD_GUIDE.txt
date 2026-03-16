@@ -1,0 +1,64 @@
+=============================================================================
+             ADMIN DASHBOARD ENHANCEMENT GUIDE — STEP-BY-STEP
+=============================================================================
+
+To create a professional Admin Dashboard that shows the live simulation data
+(cars, signals, and RL decisions), follow these steps:
+
+1. THE DATA FLOW ARCHITECTURE
+-----------------------------------------------------------------------------
+SUMO (Simulation) -> TraCI (Python Script) -> Flask Server -> Admin Dashboard
+
+The Python script already "knows" everything happening in the simulation.
+We just need to "push" that info to your web server.
+
+2. STEP 1: MODIFY INDEGRATION SCRIPT
+-----------------------------------------------------------------------------
+In `sumo_traci_integration.py`, enhance the `send_to_dashboard` function
+to send more detailed simulation data every few steps:
+
+- Current Traffic Light (TL) Phase
+- Total vehicle count in the whole simulation
+- Waiting (halting) vehicles for each junction
+- The "Action" the RL agent just took
+
+3. STEP 2: UPDATE FLASK SERVER (`traffic_server.py`)
+-----------------------------------------------------------------------------
+Create a new endpoint specifically for the Admin View:
+- Create `@app.route('/admin_stats')` to serve the latest simulation data.
+- Ensure the server can distinguish between YOLO-camera data and 
+  SUMO-simulation data.
+
+4. STEP 3: CREATE THE ADMIN INTERFACE (`admin.html`)
+-----------------------------------------------------------------------------
+Design a new page in your `templates` folder with these UI elements:
+
+* JUNCTION MONITOR: A card for TL1 and TL2 showing:
+    - 🚦 Light Status: Green/Red indicator (dynamic color)
+    - 🚗 Density: Progress bars for N-S vs E-W
+* TOTAL NETWORK STATS:
+    - Total Vehicles currently on the road
+    - Total CO2 Emissions (calculated by SUMO)
+* AI LOG FEED: 
+    - A scrolling text window showing the RL decisions: 
+      "12:05:10 - TL1: Decision -> SWITCH direction"
+
+5. STEP 4: REAL-TIME UPDATES (WEBSOCKETS)
+-----------------------------------------------------------------------------
+To make it feel "Live" without refreshing the page:
+* OPTION A (Stable): Set a JavaScript `setInterval` to fetch data every 1 
+  second from the Flask API.
+* OPTION B (Advanced): Use `Flask-SocketIO`. This "pushes" data to the admin
+  dashboard the millisecond a car moves in SUMO.
+
+6. RECOMMENDED DASHBOARD THEME
+-----------------------------------------------------------------------------
+* THEME: Dark Mode (Professional Dashboard Look)
+* COLORS: 
+    - Green/Red/Yellow for signal status
+    - Blue/Purple for AI/RL status logs
+* CHARTS: Use `Chart.js` for "Junction Efficiency" line graphs.
+
+=============================================================================
+WOULD YOU LIKE ME TO IMPLEMENT THIS ADMIN PAGE FOR YOU NOW?
+=============================================================================

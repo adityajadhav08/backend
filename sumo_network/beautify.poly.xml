@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <!-- ===== GREEN LANDSCAPE / GRASS ===== -->
+    <poly id="grass_base" type="natural.grass" color="34,139,34" fill="1" layer="-1" shape="-300,-300 600,-300 600,300 -300,300"/>
+
+    <!-- ===== BUILDINGS NEAR JUNCTION 1 (West) ===== -->
+    <!-- North-West Block -->
+    <poly id="b_nw_1" type="building" color="128,128,128" fill="1" layer="1" shape="-180,30 -30,30 -30,180 -180,180">
+        <param key="height" value="25.0"/>
+    </poly>
+    <!-- South-West Block -->
+    <poly id="b_sw_1" type="building" color="105,105,105" fill="1" layer="1" shape="-180,-180 -30,-180 -30,-30 -180,-30">
+        <param key="height" value="15.0"/>
+    </poly>
+    <!-- Central-South Block -->
+    <poly id="b_cs_1" type="building" color="169,169,169" fill="1" layer="1" shape="30,-180 270,-180 270,-30 30,-30">
+        <param key="height" value="10.0"/>
+    </poly>
+    <!-- Central-North Block -->
+    <poly id="b_cn_1" type="building" color="112,128,144" fill="1" layer="1" shape="30,30 270,30 270,180 30,180">
+        <param key="height" value="20.0"/>
+    </poly>
+
+    <!-- ===== BUILDINGS NEAR JUNCTION 2 (East) ===== -->
+    <!-- North-East Block -->
+    <poly id="b_ne_2" type="building" color="128,128,128" fill="1" layer="1" shape="330,30 480,30 480,180 330,180">
+        <param key="height" value="30.0"/>
+    </poly>
+    <!-- South-East Block -->
+    <poly id="b_se_2" type="building" color="105,105,105" fill="1" layer="1" shape="330,-180 480,-180 480,-30 330,-30">
+        <param key="height" value="12.0"/>
+    </poly>
+
+    <!-- ===== SIDEWALKS / PAVEMENT AREAS ===== -->
+    <poly id="side_j1" type="pavement" color="211,211,211" fill="1" layer="0" shape="-20,-20 20,-20 20,20 -20,20"/>
+    <poly id="side_j2" type="pavement" color="211,211,211" fill="1" layer="0" shape="280,-20 320,-20 320,20 280,20"/>
+</additional>

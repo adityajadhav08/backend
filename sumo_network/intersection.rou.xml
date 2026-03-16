@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Routes and vehicle flows for two connected intersections -->
+<!-- Simulation runs for 3600 seconds (1 hour) -->
+
+<routes>
+    <!-- ===== Vehicle Type ===== -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" maxSpeed="16.67"
+           color="0.8,0.8,0.0"/>
+    <vType id="bus" accel="1.2" decel="3.0" sigma="0.5" length="12" maxSpeed="11.11"
+           color="0.0,0.5,1.0"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.5" length="10" maxSpeed="13.89"
+           color="0.6,0.3,0.0"/>
+
+    <!-- ================================================================ -->
+    <!--                    JUNCTION 1 TRAFFIC FLOWS                      -->
+    <!-- ================================================================ -->
+
+    <!-- North to South (through J1) -->
+    <route id="J1_N_to_S" edges="J1_N_to_J1 J1_to_J1_S"/>
+    <flow id="flow_J1_N2S" type="car" route="J1_N_to_S"
+          begin="0" end="3600" vehsPerHour="800" departSpeed="max" departLane="best"/>
+
+    <!-- South to North (through J1) -->
+    <route id="J1_S_to_N" edges="J1_S_to_J1 J1_to_J1_N"/>
+    <flow id="flow_J1_S2N" type="car" route="J1_S_to_N"
+          begin="0" end="3600" vehsPerHour="700" departSpeed="max" departLane="best"/>
+
+    <!-- West to East (through J1, then connector road to J2, then out East) -->
+    <route id="W_to_E_full" edges="J1_W_to_J1 J1_to_J2 J2_to_J2_E"/>
+    <flow id="flow_W2E" type="car" route="W_to_E_full"
+          begin="0" end="3600" vehsPerHour="1000" departSpeed="max" departLane="best"/>
+
+    <!-- East to West (through J2, then connector road to J1, then out West) -->
+    <route id="E_to_W_full" edges="J2_E_to_J2 J2_to_J1 J1_to_J1_W"/>
+    <flow id="flow_E2W" type="car" route="E_to_W_full"
+          begin="0" end="3600" vehsPerHour="900" departSpeed="max" departLane="best"/>
+
+    <!-- West to J1 North (left turn at J1) -->
+    <route id="W_to_J1N" edges="J1_W_to_J1 J1_to_J1_N"/>
+    <flow id="flow_W2J1N" type="car" route="W_to_J1N"
+          begin="0" end="3600" vehsPerHour="200" departSpeed="max" departLane="best"/>
+
+    <!-- West to J1 South (right turn at J1) -->
+    <route id="W_to_J1S" edges="J1_W_to_J1 J1_to_J1_S"/>
+    <flow id="flow_W2J1S" type="car" route="W_to_J1S"
+          begin="0" end="3600" vehsPerHour="200" departSpeed="max" departLane="best"/>
+
+    <!-- North to East (J1 North through both junctions to J2 East) -->
+    <route id="J1N_to_J2E" edges="J1_N_to_J1 J1_to_J2 J2_to_J2_E"/>
+    <flow id="flow_J1N2J2E" type="car" route="J1N_to_J2E"
+          begin="0" end="3600" vehsPerHour="300" departSpeed="max" departLane="best"/>
+
+    <!-- ================================================================ -->
+    <!--                    JUNCTION 2 TRAFFIC FLOWS                      -->
+    <!-- ================================================================ -->
+
+    <!-- North to South (through J2) -->
+    <route id="J2_N_to_S" edges="J2_N_to_J2 J2_to_J2_S"/>
+    <flow id="flow_J2_N2S" type="car" route="J2_N_to_S"
+          begin="0" end="3600" vehsPerHour="750" departSpeed="max" departLane="best"/>
+
+    <!-- South to North (through J2) -->
+    <route id="J2_S_to_N" edges="J2_S_to_J2 J2_to_J2_N"/>
+    <flow id="flow_J2_S2N" type="car" route="J2_S_to_N"
+          begin="0" end="3600" vehsPerHour="700" departSpeed="max" departLane="best"/>
+
+    <!-- East to J2 North (left turn at J2) -->
+    <route id="E_to_J2N" edges="J2_E_to_J2 J2_to_J2_N"/>
+    <flow id="flow_E2J2N" type="car" route="E_to_J2N"
+          begin="0" end="3600" vehsPerHour="250" departSpeed="max" departLane="best"/>
+
+    <!-- East to J2 South (right turn at J2) -->
+    <route id="E_to_J2S" edges="J2_E_to_J2 J2_to_J2_S"/>
+    <flow id="flow_E2J2S" type="car" route="E_to_J2S"
+          begin="0" end="3600" vehsPerHour="250" departSpeed="max" departLane="best"/>
+
+    <!-- J2 South to West (through J2 and J1) -->
+    <route id="J2S_to_W" edges="J2_S_to_J2 J2_to_J1 J1_to_J1_W"/>
+    <flow id="flow_J2S2W" type="car" route="J2S_to_W"
+          begin="0" end="3600" vehsPerHour="250" departSpeed="max" departLane="best"/>
+
+    <!-- ================================================================ -->
+    <!--                    BUS AND TRUCK FLOWS                           -->
+    <!-- ================================================================ -->
+
+    <!-- Buses: West to East corridor -->
+    <flow id="flow_bus_W2E" type="bus" route="W_to_E_full"
+          begin="0" end="3600" vehsPerHour="80" departSpeed="max" departLane="best"/>
+
+    <!-- Trucks: East to West corridor -->
+    <flow id="flow_truck_E2W" type="truck" route="E_to_W_full"
+          begin="0" end="3600" vehsPerHour="60" departSpeed="max" departLane="best"/>
+
+    <!-- Buses: J1 North-South -->
+    <flow id="flow_bus_J1NS" type="bus" route="J1_N_to_S"
+          begin="0" end="3600" vehsPerHour="60" departSpeed="max" departLane="best"/>
+
+    <!-- Trucks: J2 North-South -->
+    <flow id="flow_truck_J2NS" type="truck" route="J2_N_to_S"
+          begin="0" end="3600" vehsPerHour="50" departSpeed="max" departLane="best"/>
+</routes>

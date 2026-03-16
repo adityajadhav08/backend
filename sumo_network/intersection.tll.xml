@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Traffic Light Logic for both intersections -->
+<!-- Each TL has 4 phases: NS-Green, NS-Yellow, EW-Green, EW-Yellow -->
+<!-- Default cycle: 42s Green + 3s Yellow for each direction = 90s total -->
+
+<tlLogics>
+    <!-- ===== Traffic Light for Junction 1 ===== -->
+    <!-- Connections order: North-South through, North-South left, East-West through, East-West left -->
+    <tlLogic id="TL1" type="static" programID="0" offset="0">
+        <!-- Phase 0: North-South GREEN (East-West RED) -->
+        <phase duration="42" state="GGGgrrrrGGGgrrrr"/>
+        <!-- Phase 1: North-South YELLOW -->
+        <phase duration="3"  state="yyyyrrrryyyyrrrr"/>
+        <!-- Phase 2: East-West GREEN (North-South RED) -->
+        <phase duration="42" state="rrrrGGGgrrrrGGGg"/>
+        <!-- Phase 3: East-West YELLOW -->
+        <phase duration="3"  state="rrrryyyyrrrryyyy"/>
+    </tlLogic>
+
+    <!-- ===== Traffic Light for Junction 2 ===== -->
+    <tlLogic id="TL2" type="static" programID="0" offset="0">
+        <!-- Phase 0: North-South GREEN (East-West RED) -->
+        <phase duration="42" state="GGGgrrrrGGGgrrrr"/>
+        <!-- Phase 1: North-South YELLOW -->
+        <phase duration="3"  state="yyyyrrrryyyyrrrr"/>
+        <!-- Phase 2: East-West GREEN (North-South RED) -->
+        <phase duration="42" state="rrrrGGGgrrrrGGGg"/>
+        <!-- Phase 3: East-West YELLOW -->
+        <phase duration="3"  state="rrrryyyyrrrryyyy"/>
+    </tlLogic>
+</tlLogics>

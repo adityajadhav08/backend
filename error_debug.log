@@ -1,0 +1,22 @@
+***Starting server on port 54320 ***
+Loading net-file from 'C:\Users\adiya\Downloads\final_year_project-main\final_year_project-main\sumo_network\intersection.net.xml' ... done (5ms).
+Loading additional-files from 'C:\Users\adiya\Downloads\final_year_project-main\final_year_project-main\sumo_network\beautify.poly.xml' ... done (1ms).
+Warning: Unused states in tlLogic 'TL1', program '0' in phase 0 after tl-index 19
+Error: Mismatching phase state length in tlLogic 'TL1', program '0' in phases 1 and 2
+Quitting (on error).
+Traceback (most recent call last):
+  File "C:\Users\adiya\Downloads\final_year_project-main\final_year_project-main\sumo_traci_integration.py", line 287, in <module>
+    run_simulation(use_gui=not args.no_gui)
+  File "C:\Users\adiya\Downloads\final_year_project-main\final_year_project-main\sumo_traci_integration.py", line 215, in run_simulation
+    traci.start(sumo_cmd)
+  File "C:\Program Files (x86)\Eclipse\Sumo\tools\traci\main.py", line 147, in start
+    result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
+  File "C:\Program Files (x86)\Eclipse\Sumo\tools\traci\main.py", line 119, in init
+    return con.getVersion()
+  File "C:\Program Files (x86)\Eclipse\Sumo\tools\traci\connection.py", line 383, in getVersion
+    result = self._sendCmd(command, None, None)
+  File "C:\Program Files (x86)\Eclipse\Sumo\tools\traci\connection.py", line 232, in _sendCmd
+    return self._sendExact()
+  File "C:\Program Files (x86)\Eclipse\Sumo\tools\traci\connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.

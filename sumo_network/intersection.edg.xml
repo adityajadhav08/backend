@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Edge definitions: All roads have 2 lanes per direction -->
+<!-- Speed limit: 13.89 m/s = 50 km/h (urban road) -->
+
+<edges>
+    <!-- ===== Junction 1 Arms ===== -->
+
+    <!-- North arm (bidirectional) -->
+    <edge id="J1_N_to_J1" from="J1_N" to="J1" numLanes="3" speed="13.89"/>
+    <edge id="J1_to_J1_N" from="J1" to="J1_N" numLanes="3" speed="13.89"/>
+
+    <!-- South arm (bidirectional) -->
+    <edge id="J1_S_to_J1" from="J1_S" to="J1" numLanes="3" speed="13.89"/>
+    <edge id="J1_to_J1_S" from="J1" to="J1_S" numLanes="3" speed="13.89"/>
+
+    <!-- West arm (bidirectional) -->
+    <edge id="J1_W_to_J1" from="J1_W" to="J1" numLanes="3" speed="13.89"/>
+    <edge id="J1_to_J1_W" from="J1" to="J1_W" numLanes="3" speed="13.89"/>
+
+    <!-- ===== Central Road connecting J1 and J2 ===== -->
+    <edge id="J1_to_J2" from="J1" to="J2" numLanes="3" speed="13.89"/>
+    <edge id="J2_to_J1" from="J2" to="J1" numLanes="3" speed="13.89"/>
+
+    <!-- ===== Junction 2 Arms ===== -->
+
+    <!-- North arm (bidirectional) -->
+    <edge id="J2_N_to_J2" from="J2_N" to="J2" numLanes="3" speed="13.89"/>
+    <edge id="J2_to_J2_N" from="J2" to="J2_N" numLanes="3" speed="13.89"/>
+
+    <!-- South arm (bidirectional) -->
+    <edge id="J2_S_to_J2" from="J2_S" to="J2" numLanes="3" speed="13.89"/>
+    <edge id="J2_to_J2_S" from="J2" to="J2_S" numLanes="3" speed="13.89"/>
+
+    <!-- East arm (bidirectional) -->
+    <edge id="J2_E_to_J2" from="J2_E" to="J2" numLanes="3" speed="13.89"/>
+    <edge id="J2_to_J2_E" from="J2" to="J2_E" numLanes="3" speed="13.89"/>
+</edges>

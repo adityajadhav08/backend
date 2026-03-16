@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two 4-way intersections connected by a central road -->
+<!-- Junction 1 is at (0, 0), Junction 2 is at (300, 0) -->
+
+<nodes>
+    <!-- ===== Junction 1 (Left Intersection) ===== -->
+    <node id="J1" x="0.0" y="0.0" type="traffic_light" tl="TL1"/>
+
+    <!-- Junction 1: External endpoints -->
+    <node id="J1_N" x="0.0"    y="200.0"  type="dead_end"/>   <!-- North -->
+    <node id="J1_S" x="0.0"    y="-200.0" type="dead_end"/>   <!-- South -->
+    <node id="J1_W" x="-200.0" y="0.0"    type="dead_end"/>   <!-- West -->
+
+    <!-- ===== Junction 2 (Right Intersection) ===== -->
+    <node id="J2" x="300.0" y="0.0" type="traffic_light" tl="TL2"/>
+
+    <!-- Junction 2: External endpoints -->
+    <node id="J2_N" x="300.0"  y="200.0"  type="dead_end"/>   <!-- North -->
+    <node id="J2_S" x="300.0"  y="-200.0" type="dead_end"/>   <!-- South -->
+    <node id="J2_E" x="500.0"  y="0.0"    type="dead_end"/>   <!-- East -->
+</nodes>
